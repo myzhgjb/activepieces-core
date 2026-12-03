@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "screenshots"
 SHOTS.mkdir(exist_ok=True)
 
-W, LINE_H, PAD = 900, 22, 24
+W, LINE_H, PAD = 1500, 22, 24
 BG = (24, 28, 36)
 FG = (200, 220, 210)
 GREEN = (110, 220, 150)
@@ -42,7 +42,7 @@ def render(title: str, text: str, filename: str) -> Path:
     for line in lines:
         clean = line.replace("\r", "")
         color = GREEN if clean.strip().startswith(("ok", "已", "成功")) else FG
-        draw.text((PAD, y), clean[:110], font=f, fill=color)
+        draw.text((PAD, y), clean[:170], font=f, fill=color)
         y += LINE_H
     out = SHOTS / filename
     img.save(out)

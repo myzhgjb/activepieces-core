@@ -122,16 +122,20 @@ class ExecutionLog:
             detail = rec.error or _brief(rec.output) or _brief(rec.input)
             lines.append(
                 f"{rec.name:<12} {rec.kind:<10} {rec.status.value:<18} "
-                f"{rec.duration_ms:>9.3f}  {detail[:34]}"
+                f"{rec.duration_ms:>9.3f}  {detail[:80]}"
             )
         return "\n".join(lines)
 
 
 def _brief(value: dict) -> str:
+    """日志表格里的精简摘要：最多展示两个字段，长值用省略号收尾。"""
     if not value:
         return ""
-    first_key = next(iter(value))
-    return f"{first_key}={value[first_key]}"
+    parts = []
+    for key, item in list(value.items())[:2]:
+        text = str(item)
+        parts.append(f"{key}={text[:24] + '…' if len(text) > 24 else text}")
+    return ", ".join(parts) + ("…" if len(value) > 2 else "")
 
 
 class Flow:
